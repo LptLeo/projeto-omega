@@ -1,2 +1,18 @@
-<p>Estou na Interface Home</p>
-<button routerLink="/new-task" class=" rounded-md h-20 bg-blue-500 text-white font-bold shadow-lg p-6" >Próxima Page</button>
+<div class="p-6 max-w-md mx-auto bg-white rounded-xl shadow-md space-y-4">
+    <h2 class="text-xl font-bold text-gray-900">Minhas Histórias</h2>
+
+    <ul class="list-dic pl-5 space-y-2">
+        @for(tarefa of tasks; track $index) {
+          
+            <li class="text-gray-700 hover:text-blue-500 transition">
+                {{ tarefa }}
+            </li>
+        }@empty {
+            <li class="text-gray-900">Sem Tarefa</li>
+        }
+        <button routerLink="/new-task" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">
+            Nova tarefa
+        </button>
+    </ul>
+
+</div>
