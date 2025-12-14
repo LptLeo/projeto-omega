@@ -38,6 +38,10 @@ export class Home {
    * 
    * Mas para fins didáticos, deixei exatamente assim.
    */
-  tasks = this.taskService.tasks();
+  tasks = this.taskService.tasks;
 
+  delete(id: number) {
+    this.taskService.delete(id)
+    console.log(this.tasks())
+  }
 }

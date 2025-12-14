@@ -25,22 +25,15 @@ export class TaskAdd {
   // Pega uma instância do service que gerencia tasks
   private taskService = inject(TaskServices);
 
+  tasks = this.taskService.getTarefas();
+
   /**
    * Função chamada ao clicar no botão "Salvar".
    * Ela recebe o título da tarefa, verifica se não está vazio
    * e salva via service.
    */
   save(titulo: string) {
-
-    // trim remove espaços do início e fim
-    if (titulo.trim() != "") {
-
-      // Chama o service para adicionar a nova task
-      this.taskService.newTask(titulo);
-
-      // Navega de volta para a home
-      this.router.navigate(['/'])
-    }
+    this.taskService.save(titulo);
   }
 
   /**
@@ -49,6 +42,6 @@ export class TaskAdd {
    */
   voltar() {
     // TODO: implementar navegação para a home
+    this.taskService.voltar();
   }
-
 }

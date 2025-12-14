@@ -2,15 +2,19 @@
     <h2 class="text-xl font-bold text-gray-900">Minhas Histórias</h2>
 
     <ul class="list-dic pl-5 space-y-2">
-        @for(tarefa of tasks; track $index) {
-          
-            <li class="text-gray-700 hover:text-blue-500 transition">
-                {{ tarefa }}
-            </li>
+        @for(tarefa of tasks(); track $index) {
+
+        <li class="flex justify-between text-gray-700 hover:text-blue-500 transition border-solid border border-gray-200 bg-gray-100 rounded p-2">
+            <span>{{ tarefa }}</span>
+            <div class="flex flex-col">
+                <button [routerLink]="['/edit-task',$index]" class="rounded-t-md border-solid border border-green-500 bg-green-600 text-gray-100 font-bold py-1 px-2">Editar</button>
+                <button (click)="delete($index)" class="rounded-b-md border-solid border border-red-500 bg-red-600 text-gray-100 font-bold py-1 px-2">Remover</button>
+            </div>
+        </li>
         }@empty {
-            <li class="text-gray-900">Sem Tarefa</li>
+        <li class="text-gray-900">Sem Tarefa</li>
         }
-        <button routerLink="/new-task" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">
+        <button routerLink="/new-task" class="font-bold w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700">
             Nova tarefa
         </button>
     </ul>

@@ -1,9 +1,11 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root', // Diz ao Angular que esse service será único e global
 })
 export class TaskServices {
+  router = inject(Router)
 
   /**
    * signal<string[]> é um sinal que guarda um array de strings.
@@ -13,7 +15,7 @@ export class TaskServices {
    */
   private taskSignal = signal<string[]>([
     'Tarefa 1',
-    'Tarefa 02',
+    'Tarefa 2',
     'Tarefa 3'
   ]);
 
@@ -29,7 +31,7 @@ export class TaskServices {
    * O update recebe o valor atual e devolve o valor novo.
    */
   newTask(novaTarefa: string) {
-    this.taskSignal.update(tasks => [ ...tasks, novaTarefa ]);
+    this.taskSignal.update(tasks => [...tasks, novaTarefa]);
   }
 
   /**
@@ -49,6 +51,11 @@ export class TaskServices {
    */
   update(id: number, novaDescricao: string) {
     // TODO: implementar lógica de atualizar a tarefa
+    this.taskSignal.update(tasks => {
+      const newList = [...tasks];
+      newList[id] = novaDescricao;
+      return newList;
+    })
   }
 
   /**
@@ -56,6 +63,24 @@ export class TaskServices {
    */
   delete(id: number) {
     // TODO: implementar lógica de deletar a tarefa
+    this.taskSignal.update(tasks => {
+      return tasks.filter((item, index) => index !== id);
+    })
   }
 
+  save(titulo: string) {
+    // trim remove espaços do início e fim
+    if (titulo.trim() != "") {
+
+      // Chama o service para adicionar a nova task
+      this.newTask(titulo);
+
+      // Navega de volta para a home
+      this.router.navigate(['/'])
+    }
+  }
+
+  voltar() {
+    this.router.navigate(["/"]);
+  }
 }
